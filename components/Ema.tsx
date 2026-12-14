@@ -18,7 +18,7 @@ interface EmaPlaque {
   link?: string | null;
 }
 
-const truncateContent = (text: String) => {
+const truncateContent = (text: string) => {
   const words = text.split(" ");
   if (words.length > 10) {
     return words.slice(0, 10).join(" ") + "...";
@@ -96,11 +96,26 @@ const Ema: React.FC<EmaPlaque> = ({
           </div>
         </div>
         <div className="m-2">
-          <Link href={`ema-content/${id}`} onClick={commentClickHandler}>
-            <button>
+          {link ? (
+            <Link
+              href={link}
+              onClick={commentClickHandler}
+              aria-label="Open ema comments"
+            >
+              <GoComment className="text-xl hover:cursor-pointer" />
+            </Link>
+          ) : (
+            <button
+              type="button"
+              aria-label="Toggle comment form"
+              aria-expanded={emaContext.isCommentClicked}
+              onClick={() =>
+                emaContext.setIsCommentClicked(!emaContext.isCommentClicked)
+              }
+            >
               <GoComment className="text-xl hover:cursor-pointer" />
             </button>
-          </Link>
+          )}
         </div>
       </div>
     </div>

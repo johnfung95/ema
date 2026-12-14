@@ -39,7 +39,7 @@ export const getEmas = async (perPage: number, pageNum: number) => {
   }
 };
 
-export const getSingleEma = async (id: string | any) => {
+export const getSingleEma = async (id: string) => {
   try {
     const client = await connectToDatabase();
     const db = client.db("ema");
@@ -59,7 +59,11 @@ export const getSingleEma = async (id: string | any) => {
   }
 };
 
-export const getSingleComments = async (id: string | any) => {
+export const getSingleComments = async (id: string) => {
+  if (!ObjectId.isValid(id)) {
+    return null;
+  }
+
   try {
     const client = await connectToDatabase();
     const db = client.db("ema");
@@ -79,18 +83,19 @@ export const getSingleComments = async (id: string | any) => {
   }
 };
 
-export const sendComment = async (
-  id: string | any,
-  content: string,
-  timestamp: Date
-) => {
+export const sendComment = async (id: string, content: string) => {
+  if (!ObjectId.isValid(id)) {
+    return null;
+  }
+
   try {
     const client = await connectToDatabase();
     const db = client.db("ema");
     const oid = new ObjectId(id);
 
     const commentObject = {
-      timestamp: timestamp,
+      id: new ObjectId().toString(),
+      timestamp: new Date(),
       content: content,
     };
 
@@ -98,17 +103,17 @@ export const sendComment = async (
       .collection("comments")
       .updateOne({ wishId: oid }, { $push: { comments: commentObject } });
 
-    if (result.modifiedCount === 0) {
-      throw new Error("Failed to add comment. Please try again.");
+    if (result.matchedCount === 0) {
+      return null;
     }
 
-    return { message: "Comment added successfully" };
+    return commentObject;
   } catch (error) {
     throw new Error("Failed to send comment. Please try again later");
   }
 };
 
-export const getUserByEmail = async (email: String) => {
+export const getUserByEmail = async (email: string) => {
   try {
     const client = await connectToDatabase();
     const db = client.db("accounts");

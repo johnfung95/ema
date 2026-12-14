@@ -5,8 +5,12 @@ const CommentSection: React.FC<CommentsDataModel> = ({ comments }) => {
 
     return (
         <div className="overflow-y-auto mt-16">
-            {comments.map((item, index) => (
-                <CommentCard key={index} timestamp={item.timestamp} content={item.content} />
+            {comments.map((item) => (
+                <CommentCard
+                    key={item.id ?? `${item.timestamp}-${item.content}`}
+                    timestamp={item.timestamp}
+                    content={item.content}
+                />
             ))}
         </div>
     );

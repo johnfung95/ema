@@ -1,5 +1,6 @@
 export interface Comment {
-    timestamp: string | Date; // or just string if the timestamp comes as a string
+    id?: string;
+    timestamp: string | Date;
     content: string;
 }
 

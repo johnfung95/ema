@@ -5,9 +5,13 @@ import moment from "moment";
 import { getEmas } from "../../utils/database";
 import Spinner from "@/components/UI/Loading";
 
-const EmaPage: React.FC = async ({ searchParams }: any) => {
-  searchParams = await searchParams;
-  let pageNum = parseInt(searchParams.page, 10);
+interface EmaPageProps {
+  searchParams: Promise<{ page?: string }>;
+}
+
+const EmaPage: React.FC<EmaPageProps> = async ({ searchParams }) => {
+  const query = await searchParams;
+  let pageNum = parseInt(query.page ?? "1", 10);
   pageNum = !pageNum || pageNum < 1 ? 1 : pageNum;
 
   const perPage = 8;
@@ -17,7 +21,7 @@ const EmaPage: React.FC = async ({ searchParams }: any) => {
   const totalPages = Math.ceil(data.itemCount / perPage);
   const isPageOutOfRange = pageNum > totalPages;
 
-  const pages: any = [];
+  const pages: number[] = [];
   const offsetNumbers = 3;
 
   for (let i = pageNum - offsetNumbers; i <= pageNum + offsetNumbers; i++) {

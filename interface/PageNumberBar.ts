@@ -1,7 +1,7 @@
 interface PageNumberBar {
   pageNum: number
   prevPage: number
-  pages: []
+  pages: number[]
   totalPages: number
   nextPage: number
   pageChangeHandler?: (newPageNum: number) => void | null
