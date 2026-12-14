@@ -9,7 +9,6 @@ import {
   BlossomSceneConfig,
 } from "@/components/UI/BlossomScene";
 import Link from "next/link";
-import Navbar from "@/components/UI/Navbar";
 import Spinner from "@/components/UI/Loading";
 import { useLoading } from "@/contexts/LoadingContext";
 
@@ -38,7 +37,6 @@ const Landing: React.FC = () => {
 
   return (
     <div className="cover">
-      <Navbar />
       <div className="absolute flex flex-col justify-center items-center w-screen h-screen z-50 top-0 left-0">
         <div
           id="blossom_container"

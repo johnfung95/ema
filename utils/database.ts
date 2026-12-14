@@ -8,6 +8,12 @@ const MONGODB_URI = process.env.MONGODB_URI;
 let client = null;
 
 export async function connectToDatabase() {
+  if (!MONGODB_URI) {
+    throw new Error(
+      "MONGODB_URI is not configured. Add it to your local environment variables."
+    );
+  }
+
   if (client) {
     return client;
   }
